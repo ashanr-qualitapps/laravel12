@@ -1,0 +1,32 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+    reportUnmatchedIgnoredErrors: false
+    paths:
+        - app/
+        - config/
+        - database/
+        - routes/
+        - tests/
+    
+    excludePaths:
+        - vendor/
+        - storage/
+        - bootstrap/cache/
+        - node_modules/ (?)
+    
+    ignoreErrors:
+        # Ignore Laravel's magic methods
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder::.*#'
+        - '#Call to an undefined method Illuminate\\Database\\Query\\Builder::.*#'
+        
+    # Laravel specific configurations
+    earlyTerminatingMethodCalls:
+        Illuminate\Http\RedirectResponse:
+            - send
+        Illuminate\Http\JsonResponse:
+            - send
+        Symfony\Component\HttpFoundation\Response:
+            - send

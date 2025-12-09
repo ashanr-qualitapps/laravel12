@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<ruleset name="Laravel PHPMD Rules"
+         xmlns="http://pmd.sf.net/ruleset/1.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sf.net/ruleset/1.0.0 http://pmd.sf.net/ruleset_xml_schema.xsd"
+         xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
+    
+    <description>Laravel PHP Mess Detector Rules</description>
+    
+    <!-- Include all clean code rules -->
+    <rule ref="rulesets/cleancode.xml">
+        <!-- Exclude some rules that conflict with Laravel conventions -->
+        <exclude name="StaticAccess" />
+        <exclude name="ElseExpression" />
+    </rule>
+    
+    <!-- Include code size rules -->
+    <rule ref="rulesets/codesize.xml">
+        <!-- Customize method length for Laravel controllers -->
+        <exclude name="ExcessiveMethodLength" />
+        <exclude name="ExcessiveClassLength" />
+    </rule>
+    
+    <!-- Custom method length rule -->
+    <rule ref="rulesets/codesize.xml/ExcessiveMethodLength">
+        <properties>
+            <property name="minimum" value="50" />
+        </properties>
+    </rule>
+    
+    <!-- Custom class length rule -->
+    <rule ref="rulesets/codesize.xml/ExcessiveClassLength">
+        <properties>
+            <property name="minimum" value="500" />
+        </properties>
+    </rule>
+    
+    <!-- Include controversial rules -->
+    <rule ref="rulesets/controversial.xml">
+        <exclude name="CamelCaseClassName" />
+        <exclude name="CamelCasePropertyName" />
+        <exclude name="CamelCaseMethodName" />
+        <exclude name="CamelCaseParameterName" />
+        <exclude name="CamelCaseVariableName" />
+    </rule>
+    
+    <!-- Include design rules -->
+    <rule ref="rulesets/design.xml">
+        <!-- Allow deep nesting for Laravel structures -->
+        <exclude name="CouplingBetweenObjects" />
+    </rule>
+    
+    <!-- Include naming rules -->
+    <rule ref="rulesets/naming.xml">
+        <!-- Exclude some naming rules for Laravel conventions -->
+        <exclude name="ShortVariable" />
+        <exclude name="LongVariable" />
+    </rule>
+    
+    <!-- Include unused code rules -->
+    <rule ref="rulesets/unusedcode.xml" />
+</ruleset>

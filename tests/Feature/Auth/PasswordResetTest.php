@@ -31,19 +31,26 @@ class PasswordResetTest extends TestCase
 
         $this->post('/forgot-password', ['email' => $user->email]);
 
-        Notification::assertSentTo($user, ResetPassword::class, function (object $notification) use ($user) {
-            $response = $this->post('/reset-password', [
-                'token' => $notification->token,
-                'email' => $user->email,
-                'password' => 'password',
-                'password_confirmation' => 'password',
-            ]);
+        Notification::assertSentTo(
+            $user,
+            ResetPassword::class,
+            function (object $notification) use ($user) {
+                $response = $this->post(
+                    '/reset-password',
+                    [
+                        'token' => $notification->token,
+                        'email' => $user->email,
+                        'password' => 'password',
+                        'password_confirmation' => 'password',
+                    ]
+                );
 
-            $response
+                $response
                 ->assertSessionHasNoErrors()
                 ->assertStatus(200);
 
-            return true;
-        });
+                return true;
+            }
+        );
     }
 }
