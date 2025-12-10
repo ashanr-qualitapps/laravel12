@@ -46,8 +46,8 @@ class PasswordResetTest extends TestCase
                 );
 
                 $response
-                ->assertSessionHasNoErrors()
-                ->assertStatus(200);
+                    ->assertSessionHasNoErrors()
+                    ->assertStatus(200);
 
                 return true;
             }

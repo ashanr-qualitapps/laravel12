@@ -10,9 +10,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
+    #[\Override]
     public function register(): void
     {
-        //
+        $this->app->bind(\App\Repositories\Contracts\UserRepositoryInterface::class, \App\Repositories\UserRepository::class);
     }
 
     /**
@@ -22,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         ResetPassword::createUrlUsing(
             function (object $notifiable, string $token) {
-                return config('app.frontend_url') . "/password-reset/$token?email={$notifiable->getEmailForPasswordReset()}";
+                return config('app.frontend_url')."/password-reset/$token?email={$notifiable->getEmailForPasswordReset()}";
             }
         );
     }

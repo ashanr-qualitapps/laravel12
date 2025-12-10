@@ -132,7 +132,7 @@ class RegistrationTest extends TestCase
     {
         $response = $this->from('/register')->post('/register', [
             'name' => 'Test User',
-            'email' => str_repeat('a', 246) . '@example.com', // total > 255
+            'email' => str_repeat('a', 246).'@example.com', // total > 255
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
